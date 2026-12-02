@@ -1,0 +1,73 @@
+DAY 23 - LOGIN AND PROCESS EVIDENCE
+Wed Dec  2 11:55:47 EAT 2026
+=== Login accounting ===
+  UID USER            LAST-TTY LAST-HOSTNAME LAST-LOGIN
+    0 root
+    1 daemon
+    2 bin
+    3 sys
+    4 sync
+    5 games
+    6 man
+    7 lp
+    8 mail
+    9 news
+   10 uucp
+   13 proxy
+   33 www-data
+   34 backup
+   38 list
+   39 irc
+   42 _apt
+  100 syslog
+  101 landscape
+  987 polkitd
+  988 _chrony
+  989 systemd-resolve
+  995 messagebus
+  996 dhcpcd
+  998 systemd-network
+ 1000 dondon
+ 1001 alice
+65534 nobody
+=== Failed login accounting ===
+  UID USER            FAILED-LOGIN FAILED-TTY
+    0 root
+    1 daemon
+    2 bin
+    3 sys
+    4 sync
+    5 games
+    6 man
+    7 lp
+    8 mail
+    9 news
+   10 uucp
+   13 proxy
+   33 www-data
+   34 backup
+   38 list
+   39 irc
+   42 _apt
+  100 syslog
+  101 landscape
+  987 polkitd
+  988 _chrony
+  989 systemd-resolve
+  995 messagebus
+  996 dhcpcd
+  998 systemd-network
+ 1000 dondon
+ 1001 alice
+65534 nobody
+=== Recorded sessions ===
+dondon   - pts/1        2026-11-26 20:58 old             0
+=== Current session information ===
+ 11:55:47 up 4 days, 17:11,  1 user,  load average: 0.00, 0.03, 0.00
+USER     TTY      FROM             LOGIN@   IDLE   JCPU   PCPU  WHAT
+dondon   pts/1    -                Thu20    5days  0.14s  0.14s -bash
+/dev/pts/0=== Separate terminal process ===
+UID          PID    PPID  C STIME TTY          TIME CMD
+dondon       472     368  0 Nov29 pts/1    00:00:00 -bash
+=== Terminal file descriptor ===
+/dev/pts/1

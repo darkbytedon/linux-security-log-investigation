@@ -1,0 +1,7 @@
+DAY 23 - APPLICATION CLEANUP VERIFICATION
+Wed Dec  2 12:20:55 EAT 2026
+dondada
+=== Vulnerable demonstration processes ===
+No matching processes running.
+=== Flask application ports ===
+State Recv-Q Send-Q Local Address:Port Peer Address:PortProcess

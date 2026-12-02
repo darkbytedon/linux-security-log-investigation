@@ -1,0 +1,41 @@
+DAY 23 - SYSTEM JOURNAL EVIDENCE
+Wed Dec  2 11:52:14 EAT 2026
+dondada
+=== Boot history ===
+IDX BOOT ID                          FIRST ENTRY                 LAST ENTRY
+ -4 7aeaec22b8f849a096a43d2322ad6313 Tue 2026-11-03 11:50:43 EAT Tue 2026-11-03 23:36:45 EAT
+ -3 9a36b9c5af5c4d8cb7f01dd7f62064f3 Wed 2026-11-04 11:17:23 EAT Wed 2026-11-04 21:11:23 EAT
+ -2 344672a48bd24cb5bf5017ff0d56d04e Wed 2026-11-11 13:06:19 EAT Wed 2026-11-11 13:28:23 EAT
+ -1 5422b93185ed4a9b83a99d524cc047ed Wed 2026-11-11 13:37:23 EAT Sat 2026-11-21 21:56:26 EAT
+  0 41588955115f407a8f594419ce452551 Mon 2026-11-23 11:29:17 EAT Wed 2026-12-02 11:52:14 EAT
+=== Recent system errors ===
+Nov 30 12:11:59 dondada unknown: WSL (135) ERROR: CheckConnection: connect() failed: 101
+Nov 30 12:12:04 dondada unknown: WSL (135) ERROR: CheckConnection: getaddrinfo() failed: -3
+Nov 30 12:16:08 dondada unknown: WSL (135) ERROR: CheckConnection: getaddrinfo() failed: -3
+Nov 30 12:43:13 dondada unknown: WSL (135) ERROR: CheckConnection: connect() failed: 101
+Nov 30 13:36:43 dondada unknown: WSL (135) ERROR: CheckConnection: getaddrinfo() failed: -3
+Nov 30 13:39:31 dondada unknown: WSL (135) ERROR: CheckConnection: getaddrinfo() failed: -3
+Nov 30 14:45:58 dondada unknown: WSL (135) ERROR: CheckConnection: connect() failed: 101
+Nov 30 16:30:41 dondada unknown: WSL (135) ERROR: CheckConnection: connect() failed: 101
+Nov 30 16:40:39 dondada unknown: WSL (135) ERROR: CheckConnection: connect() failed: 101
+Nov 30 17:20:25 dondada chronyd[246]: Could not connect to 185.125.190.123:4460 (2.ntp.ubuntu.com) : Network is unreachable
+Nov 30 17:24:42 dondada chronyd[246]: Could not connect to 185.125.190.123:4460 (2.ntp.ubuntu.com) : Network is unreachable
+Nov 30 17:27:43 dondada unknown: WSL (135) ERROR: CheckConnection: connect() failed: 101
+Nov 30 17:56:45 dondada unknown: WSL (135) ERROR: CheckConnection: connect() failed: 101
+Dec 01 08:41:20 dondada unknown: WSL (135) ERROR: CheckConnection: connect() failed: 101
+Dec 01 15:04:33 dondada unknown: WSL (135) ERROR: CheckConnection: connect() failed: 101
+Dec 01 18:50:20 dondada unknown: WSL (135) ERROR: CheckConnection: connect() failed: 101
+Dec 01 19:26:49 dondada unknown: WSL (135) ERROR: CheckConnection: connect() failed: 101
+Dec 01 19:45:16 dondada unknown: WSL (135) ERROR: CheckConnection: connect() failed: 101
+Dec 01 20:55:54 dondada unknown: WSL (135) ERROR: CheckConnection: connect() failed: 101
+Dec 01 21:43:54 dondada unknown: WSL (135) ERROR: CheckConnection: connect() failed: 101
+Dec 01 21:50:07 dondada unknown: WSL (135) ERROR: CheckConnection: connect() failed: 101
+Dec 01 22:50:19 dondada unknown: WSL (135) ERROR: CheckConnection: connect() failed: 101
+Dec 01 23:44:39 dondada unknown: WSL (135) ERROR: CheckConnection: connect() failed: 101
+Dec 02 03:53:45 dondada unknown: WSL (135) ERROR: CheckConnection: connect() failed: 101
+Dec 02 08:58:39 dondada unknown: WSL (135) ERROR: CheckConnection: connect() failed: 101
+Dec 02 08:58:42 dondada unknown: WSL (135) ERROR: CheckConnection: connect() failed: 101
+Dec 02 09:03:43 dondada unknown: WSL (135) ERROR: CheckConnection: connect() failed: 101
+Dec 02 10:28:51 dondada sudo[25680]: pam_unix(sudo:auth): conversation failed
+Dec 02 10:28:51 dondada sudo[25680]: pam_unix(sudo:auth): auth could not identify password for [dondon]
+Dec 02 11:38:56 dondada unknown: WSL (135) ERROR: CheckConnection: connect() failed: 101

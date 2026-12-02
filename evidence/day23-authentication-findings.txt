@@ -1,0 +1,42 @@
+DAY 23 - AUTHENTICATION EVIDENCE
+Wed Dec  2 11:52:22 EAT 2026
+=== Failed sudo authentication ===
+2026-12-02T10:28:51.796060+03:00 dondada sudo: pam_unix(sudo:auth): conversation failed
+2026-12-02T10:28:52.027820+03:00 dondada sudo: pam_unix(sudo:auth): auth could not identify password for [dondon]
+=== Successful sudo commands ===
+2026-11-27T11:15:46.564780+03:00 dondada sudo: dondon : TTY=/dev/pts/0 ; PWD=/home/dondon ; USER=root ; COMMAND=/usr/bin/ss -tulnp
+2026-11-27T11:27:05.411541+03:00 dondada sudo: dondon : TTY=/dev/pts/0 ; PWD=/home/dondon ; USER=root ; COMMAND=/usr/bin/ss -lntup ( sport = :53 )
+2026-11-27T11:32:01.108109+03:00 dondada sudo: dondon : TTY=/dev/pts/0 ; PWD=/home/dondon ; USER=root ; COMMAND=/usr/bin/ss -lntup ( sport = :53 )
+2026-11-27T11:32:12.028175+03:00 dondada sudo: dondon : TTY=/dev/pts/0 ; PWD=/home/dondon ; USER=root ; COMMAND=/usr/bin/ss -lntup ( sport = :53 )
+2026-11-27T11:38:25.976469+03:00 dondada sudo: dondon : TTY=/dev/pts/0 ; PWD=/home/dondon ; USER=root ; COMMAND=/usr/bin/ss -tulnp
+2026-12-02T10:29:13.568037+03:00 dondada sudo: dondon : TTY=/dev/pts/0 ; PWD=/home/dondon ; USER=root ; COMMAND=/usr/bin/journalctl --list-boots
+2026-12-02T10:29:40.476436+03:00 dondada sudo: dondon : TTY=/dev/pts/0 ; PWD=/home/dondon ; USER=root ; COMMAND=/usr/bin/journalctl -b -p err --no-pager -n 30
+2026-12-02T10:29:52.774498+03:00 dondada sudo: dondon : TTY=/dev/pts/0 ; PWD=/home/dondon ; USER=root ; COMMAND=/usr/bin/test -f /var/log/auth.log
+2026-12-02T10:29:52.811813+03:00 dondada sudo: dondon : TTY=/dev/pts/0 ; PWD=/home/dondon ; USER=root ; COMMAND=/usr/bin/tail -n 30 /var/log/auth.log
+2026-12-02T11:36:39.075993+03:00 dondada sudo: dondon : TTY=/dev/pts/0 ; PWD=/home/dondon ; USER=root ; COMMAND=/usr/bin/apt install util-linux-extra
+2026-12-02T11:37:06.754891+03:00 dondada sudo: dondon : TTY=/dev/pts/0 ; PWD=/home/dondon ; USER=root ; COMMAND=/usr/bin/lslogins --last
+2026-12-02T11:37:14.379118+03:00 dondada sudo: dondon : TTY=/dev/pts/0 ; PWD=/home/dondon ; USER=root ; COMMAND=/usr/bin/lslogins --failed
+2026-12-02T11:52:14.512903+03:00 dondada sudo: dondon : TTY=/dev/pts/0 ; PWD=/home/dondon/cybersecurity/day23-linux-log-analysis ; USER=root ; COMMAND=/usr/bin/journalctl --list-boots
+2026-12-02T11:52:14.654717+03:00 dondada sudo: dondon : TTY=/dev/pts/0 ; PWD=/home/dondon/cybersecurity/day23-linux-log-analysis ; USER=root ; COMMAND=/usr/bin/journalctl -b -p err --no-pager -n 30
+=== Session activity ===
+2026-12-02T11:17:01.737483+03:00 dondada CRON[25968]: pam_unix(cron:session): session closed for user root
+2026-12-02T11:36:39.064473+03:00 dondada sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-12-02T11:36:53.393400+03:00 dondada sudo: pam_unix(sudo:session): session closed for user root
+2026-12-02T11:37:06.753594+03:00 dondada sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-12-02T11:37:06.783505+03:00 dondada sudo: pam_unix(sudo:session): session closed for user root
+2026-12-02T11:37:14.376910+03:00 dondada sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-12-02T11:37:14.385164+03:00 dondada sudo: pam_unix(sudo:session): session closed for user root
+2026-12-02T11:41:20.621530+03:00 dondada sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-12-02T11:41:20.657117+03:00 dondada sudo: pam_unix(sudo:session): session closed for user root
+2026-12-02T11:41:35.163441+03:00 dondada sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-12-02T11:41:35.172248+03:00 dondada sudo: pam_unix(sudo:session): session closed for user root
+2026-12-02T11:52:14.483745+03:00 dondada sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-12-02T11:52:14.602420+03:00 dondada sudo: pam_unix(sudo:session): session closed for user root
+2026-12-02T11:52:14.650877+03:00 dondada sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-12-02T11:52:14.683708+03:00 dondada sudo: pam_unix(sudo:session): session closed for user root
+2026-12-02T11:52:22.459056+03:00 dondada sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-12-02T11:52:22.477654+03:00 dondada sudo: pam_unix(sudo:session): session closed for user root
+2026-12-02T11:52:22.505718+03:00 dondada sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-12-02T11:52:22.518805+03:00 dondada sudo: pam_unix(sudo:session): session closed for user root
+2026-12-02T11:52:22.568177+03:00 dondada sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+=== SSH authentication ===
