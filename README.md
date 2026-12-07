@@ -1,84 +1,105 @@
-# Linux Security Log Investigation
+# Linux Security Investigation and Assessment
 
-A practical cybersecurity investigation portfolio documenting Linux authentication events, privileged activity, system logs, login sessions, and security event analysis using Ubuntu on WSL2.
+A collection of documented Linux security investigations covering authentication activity, system event analysis, security logs, vulnerability assessment, and system configuration review.
 
 ## Project Overview
 
-This repository contains hands-on Linux security investigations completed as part of a 60-day cybersecurity learning programme.
+This repository contains technical security investigation reports and supporting evidence produced through assessments of an Ubuntu Linux environment running under Windows Subsystem for Linux (WSL2).
 
-The investigations demonstrate how security analysts can use Linux command-line tools and system logs to identify activity, investigate suspicious events, correlate evidence, and document findings.
+The work focuses on examining system activity, reviewing authentication records, identifying security configuration weaknesses, assessing available security updates, and documenting findings with appropriate scope and limitations.
 
-## Investigations
+## Security Investigations
 
-### Day 11 – Linux Security Log Investigation
+### 1. Linux Authentication and System Log Review
 
-**Report:** [SECURITY-LOG-REPORT.md](SECURITY-LOG-REPORT.md)
+**Report:** [Linux Authentication and System Log Review](linux-authentication-and-system-log-review.md)
 
-Topics covered:
-- Linux authentication logs
-- Sudo command activity
-- Privileged sessions
-- System journal investigation
-- Service warnings and log interpretation
+Areas examined:
+- Linux authentication and system logs
+- Sudo activity and privileged operations
+- System journal entries
+- Service warnings and operational events
+- Interpretation of log evidence and investigation limitations
 
-### Day 23 – Linux Log Analysis and Security Event Investigation
+### 2. Linux System Event and Authentication Investigation
 
-**Report:** [DAY23-LINUX-LOG-ANALYSIS.md](DAY23-LINUX-LOG-ANALYSIS.md)
+**Report:** [Linux System Event and Authentication Investigation](linux-system-event-and-authentication-investigation.md)
 
-Topics covered:
+Areas examined:
 - Authentication failure analysis
-- Successful privileged activity investigation
-- SSH authentication log review
-- Login accounting investigation
-- Terminal session and process correlation
-- System journal error investigation
-- Evidence preservation and application cleanup
+- Successful privileged activity
+- SSH-related log review and telemetry limitations
+- Login accounting and session investigation
+- Process and terminal correlation
+- System journal errors
+- Evidence preservation and application cleanup verification
 
 **Supporting evidence:**
-- [Authentication findings](evidence/day23-authentication-findings.txt)
-- [Journal findings](evidence/day23-journal-findings.txt)
-- [Session findings](evidence/day23-session-findings.txt)
-- [Cleanup verification](evidence/day23-cleanup-verification.txt)
+- [Authentication findings](evidence/authentication-findings.txt)
+- [System journal findings](evidence/system-journal-findings.txt)
+- [Session investigation findings](evidence/session-investigation-findings.txt)
+- [Application cleanup verification](evidence/application-cleanup-verification.txt)
+
+### 3. Linux Vulnerability and Security Configuration Assessment
+
+**Report:** [Linux Vulnerability and Security Configuration Assessment](linux-vulnerability-and-security-configuration-assessment.md)
+
+Areas examined:
+- Installed package versions and available security updates
+- Linux firewall configuration
+- Authentication and password policy
+- SUID and SGID permissions
+- Linux file capabilities
+- Account and shadow-file permissions
+- Running services and network listeners
+- Security configuration observations and remediation recommendations
+
+### 4. Linux Authentication Security Investigation
+
+**Report:** [Linux Authentication Security Investigation](reports/linux-authentication-security-investigation.md)
+
+A focused investigation of Linux authentication security, including authentication records, privileged activity, relevant system evidence, findings, and recommendations.
 
 ## Tools and Technologies
 
 - Ubuntu Linux on WSL2
-- Bash
-- `grep`
+- Bash and Linux command-line utilities
 - `journalctl`
+- `grep`
 - `systemctl`
-- `ps`
 - `ss`
-- `who`
-- `w`
+- `ps`
 - `lslogins`
-- `pgrep`
+- `find`
+- `getcap`
+- `dpkg` and APT
 - Git and GitHub
 
-## Skills Demonstrated
+## Technical Skills Demonstrated
 
-- Linux log analysis
-- Authentication monitoring
-- Privileged activity investigation
+- Linux security log analysis
+- Authentication and privileged activity investigation
+- System event correlation
 - Process and session investigation
-- Security event correlation
-- Evidence collection and documentation
-- Security findings and limitations reporting
+- Vulnerability and patch assessment
+- Linux permissions and access-control review
+- Firewall and service configuration assessment
+- Evidence collection and preservation
+- Technical security reporting
+- Risk identification and remediation recommendations
 
 ## Environment and Scope
 
-These investigations were conducted in a local Ubuntu WSL2 training environment.
+Assessments were conducted in a local Ubuntu Linux environment running under WSL2.
 
-Findings are limited to the available system logs, retained records, and observed environment. Missing log entries are not treated as proof that an event never occurred.
+Findings are limited to the system configuration, logs, package information, and evidence available within that environment. The Windows host, Windows Firewall, external network infrastructure, and production systems were not included unless explicitly stated in an individual report.
 
-All security testing was conducted in an authorised local learning environment.
+The reports distinguish confirmed observations from potential weaknesses and operational limitations. Absence of evidence in the reviewed sources is not treated as proof that an event did not occur.
 
-## Author
+All security testing was conducted in an authorised local environment.
 
-**Cybersecurity Learning Portfolio**
+## Repository Owner
+
+**Cybersecurity Portfolio**
 
 GitHub: [@darkbytedon](https://github.com/darkbytedon)
-
----
-
-*Hands-on cybersecurity learning through investigation, practical exercises, evidence collection, and technical documentation.*

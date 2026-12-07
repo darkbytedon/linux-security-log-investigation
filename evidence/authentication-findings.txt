@@ -1,4 +1,4 @@
-DAY 23 - AUTHENTICATION EVIDENCE
+LINUX AUTHENTICATION EVIDENCE
 Wed Dec  2 11:52:22 EAT 2026
 === Failed sudo authentication ===
 2026-12-02T10:28:51.796060+03:00 dondada sudo: pam_unix(sudo:auth): conversation failed

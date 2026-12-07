@@ -1,4 +1,4 @@
-# Day 11: Linux Security Log Investigation
+# Linux Authentication and System Log Review
 
 ## 1. Objective
 Investigate Linux authentication and system logs to understand how administrative and authentication activity is recorded.

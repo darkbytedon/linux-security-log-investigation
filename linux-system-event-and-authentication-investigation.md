@@ -1,4 +1,4 @@
-# Day 23: Linux Log Analysis and Security Event Investigation
+# Linux System Event and Authentication Investigation
 
 **Researcher:** Donald Victor Muchura
 **Assessment date:** 2 December 2026
@@ -220,7 +220,7 @@ This investigation provided practical experience in:
 
 ## 14. Final Assessment
 
-Day 23 demonstrated how Linux logs can help analysts reconstruct system activity and investigate authentication events.
+This investigation demonstrates how Linux logs can help analysts reconstruct system activity and investigate authentication events.
 
 The investigation emphasized the importance of correlating authentication logs, system journals, login accounting and process information.
 
@@ -228,8 +228,6 @@ A security conclusion must be based on available evidence and its limitations, r
 
 ---
 
-**Programme:** 60 Days of Cybersecurity Learning
-**Project:** Day 23 Linux Log Analysis and Security Event Investigation
 
 ## 15. Evidence Artifacts
 
@@ -237,10 +235,10 @@ The following command outputs were captured during the investigation:
 
 | Evidence file | Description |
 |---|---|
-| `evidence/day23-journal-findings.txt` | Boot history and system errors |
-| `evidence/day23-authentication-findings.txt` | Authentication failures, sudo activity, sessions and SSH investigation |
-| `evidence/day23-session-findings.txt` | Login accounting, terminal sessions and process investigation |
-| `evidence/day23-cleanup-verification.txt` | Verification of vulnerable demo process and port cleanup |
+| `evidence/system-journal-findings.txt` | Boot history and system errors |
+| `evidence/authentication-findings.txt` | Authentication failures, sudo activity, sessions and SSH investigation |
+| `evidence/session-investigation-findings.txt` | Login accounting, terminal sessions and process investigation |
+| `evidence/application-cleanup-verification.txt` | Verification of vulnerable demo process and port cleanup |
 
 The evidence files preserve the observed command output from 2 December 2026.
 
@@ -262,6 +260,6 @@ The cleanup was verified using `pgrep` and `ss`.
 
 Evidence:
 
-`evidence/day23-cleanup-verification.txt`
+`evidence/application-cleanup-verification.txt`
 
 This verification covers the identified vulnerable demonstrations and their respective ports, not every possible running application.
