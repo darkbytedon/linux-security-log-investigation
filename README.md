@@ -60,6 +60,28 @@ Areas examined:
 
 A focused investigation of Linux authentication security, including authentication records, privileged activity, relevant system evidence, findings, and recommendations.
 
+### 5. SSH Authentication Log Analysis
+
+**Report:** [SSH Authentication Log Analysis](reports/ssh-authentication-log-analysis.md)
+
+A Python-based security log analysis tool for identifying repeated SSH authentication failures and potential account-targeting activity.
+
+Areas examined:
+- Username-based authentication failure analysis
+- Source IP correlation
+- Single-account and multi-account targeting detection
+- Five-failure threshold within a five-minute window
+- Timestamp and source IP validation
+- Malformed log record reporting
+- Automated regression testing with Python unittest
+
+**Supporting implementation:**
+- `tools/ssh_authentication_analyser.py`
+- `tests/test_analyser.py`
+- `sample-data/sample_auth.log`
+
+**Validation:** Seven automated tests passed.
+
 ## Tools and Technologies
 
 - Ubuntu Linux on WSL2

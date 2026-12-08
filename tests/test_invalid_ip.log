@@ -1,0 +1,3 @@
+2026-12-08T13:00:00+03:00 labhost sshd[7001]: Failed password for admin from 192.0.2.60 port 55001 ssh2
+2026-12-08T13:01:00+03:00 labhost sshd[7002]: Failed password for root from INVALID_IP port 55002 ssh2
+2026-12-08T13:02:00+03:00 labhost sshd[7003]: Failed password for ubuntu from 192.0.2.60 port 55003 ssh2

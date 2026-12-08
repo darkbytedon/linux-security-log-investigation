@@ -1,0 +1,6 @@
+2026-12-08T12:00:00+03:00 labhost sshd[5001]: Failed password for admin from 192.0.2.40 port 53001 ssh2
+2026-12-08T12:01:00+03:00 labhost sshd[5002]: Failed password for root from 192.0.2.40 port 53002 ssh2
+2026-12-08T12:02:00+03:00 labhost sshd[5003]: Failed password for ubuntu from 192.0.2.40 port 53003 ssh2
+2026-12-08T12:00:00+03:00 labhost sshd[6001]: Failed password for admin from 192.0.2.50 port 54001 ssh2
+2026-12-08T12:01:00+03:00 labhost sshd[6002]: Failed password for root from 192.0.2.50 port 54002 ssh2
+2026-12-08T12:02:00+03:00 labhost sshd[6003]: Failed password for ubuntu from 192.0.2.50 port 54003 ssh2

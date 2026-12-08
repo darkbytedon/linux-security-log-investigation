@@ -1,0 +1,5 @@
+2026-12-08T15:00:00+03:00 labhost sshd[9001]: Failed password for admin from 192.0.2.80 port 57001 ssh2
+2026-12-08T15:02:00+03:00 labhost sshd[9002]: Failed password for admin from 192.0.2.80 port 57002 ssh2
+2026-12-08T15:04:00+03:00 labhost sshd[9003]: Failed password for admin from 192.0.2.80 port 57003 ssh2
+2026-12-08T15:06:00+03:00 labhost sshd[9004]: Failed password for admin from 192.0.2.80 port 57004 ssh2
+2026-12-08T15:08:00+03:00 labhost sshd[9005]: Failed password for admin from 192.0.2.80 port 57005 ssh2

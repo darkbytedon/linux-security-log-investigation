@@ -1,0 +1,8 @@
+2026-12-08T10:00:00+03:00 labhost sshd[2001]: Failed password for admin from 192.0.2.10 port 50001 ssh2
+2026-12-08T10:01:00+03:00 labhost sshd[2002]: Failed password for root from 192.0.2.10 port 50002 ssh2
+2026-12-08T10:02:00+03:00 labhost sshd[2003]: Failed password for ubuntu from 192.0.2.10 port 50003 ssh2
+2026-12-08T10:03:00+03:00 labhost sshd[2004]: Failed password for admin from 192.0.2.10 port 50004 ssh2
+2026-12-08T10:04:00+03:00 labhost sshd[2005]: Failed password for root from 192.0.2.10 port 50005 ssh2
+2026-12-08T10:05:00+03:00 labhost sshd[2006]: Failed password for ubuntu from 192.0.2.10 port 50006 ssh2
+2026-12-08T10:00:00+03:00 labhost sshd[3001]: Failed password for admin from 192.0.2.20 port 51001 ssh2
+2026-12-08T10:02:00+03:00 labhost sshd[3002]: Failed password for admin from 192.0.2.20 port 51002 ssh2
