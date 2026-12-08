@@ -1,12 +1,12 @@
 # Linux Security Investigation and Assessment
 
-A collection of documented Linux security investigations covering authentication activity, system event analysis, security logs, vulnerability assessment, and system configuration review.
+A collection of documented Linux security investigations and Python-based tools covering authentication activity, security logs, system event analysis, vulnerability assessment, and security configuration review.
 
 ## Project Overview
 
-This repository contains technical security investigation reports and supporting evidence produced through assessments of an Ubuntu Linux environment running under Windows Subsystem for Linux (WSL2).
+This repository contains technical security investigation reports and supporting tools developed through assessments of an Ubuntu Linux environment running under Windows Subsystem for Linux (WSL2).
 
-The work focuses on examining system activity, reviewing authentication records, identifying security configuration weaknesses, assessing available security updates, and documenting findings with appropriate scope and limitations.
+The work focuses on examining system activity, reviewing authentication records, identifying security configuration weaknesses, analysing security events, and documenting findings with appropriate scope and limitations.
 
 ## Security Investigations
 
@@ -82,8 +82,31 @@ Areas examined:
 
 **Validation:** Seven automated tests passed.
 
+### 6. SSH Session and Post-Authentication Investigation
+
+**Report:** [SSH Session and Post-Authentication Investigation](DAY27-SSH-SESSION-AND-POST-AUTHENTICATION-INVESTIGATION.md)
+
+A Python-based investigation tool for analysing SSH authentication, session activity, sudo command execution, and account-creation events from Linux system journal records.
+
+Areas examined:
+- Successful and failed SSH authentication
+- SSH session opening and closure
+- Chronological security-event timeline construction
+- Sudo command attribution and target-user extraction
+- Account creation event identification
+- IPv4 and IPv6 source address extraction
+- Timestamp parsing and chronological sorting
+- Automated testing with Python unittest
+
+**Supporting implementation:**
+- `tools/ssh_post_authentication_analyser.py`
+- `tests/test_ssh_post_authentication_analyser.py`
+
+**Validation:** Sixteen automated tests passed. The complete project test suite passed all 23 tests.
+
 ## Tools and Technologies
 
+- Python 3
 - Ubuntu Linux on WSL2
 - Bash and Linux command-line utilities
 - `journalctl`
@@ -95,13 +118,18 @@ Areas examined:
 - `find`
 - `getcap`
 - `dpkg` and APT
+- Python `unittest`
 - Git and GitHub
 
 ## Technical Skills Demonstrated
 
 - Linux security log analysis
-- Authentication and privileged activity investigation
-- System event correlation
+- SSH authentication investigation
+- Session and privileged activity investigation
+- Python security automation
+- Event parsing and classification
+- Source IP validation and correlation
+- Chronological event timeline construction
 - Process and session investigation
 - Vulnerability and patch assessment
 - Linux permissions and access-control review
@@ -109,6 +137,7 @@ Areas examined:
 - Evidence collection and preservation
 - Technical security reporting
 - Risk identification and remediation recommendations
+- Automated testing and validation
 
 ## Environment and Scope
 
