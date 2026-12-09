@@ -154,3 +154,27 @@ All security testing was conducted in an authorised local environment.
 **Cybersecurity Portfolio**
 
 GitHub: [@darkbytedon](https://github.com/darkbytedon)
+
+### 7. SSH Brute-Force and Successful-Login Correlation Analysis
+
+**Report:** [SSH Brute-Force and Successful-Login Correlation Analysis](reports/ssh-brute-force-and-successful-login-correlation.md)
+
+A Python-based security analysis tool that correlates repeated SSH authentication failures with subsequent successful authentication.
+
+Areas examined:
+- Failed SSH password authentication
+- Successful password and public-key authentication
+- Username and source IP correlation
+- Five-failure threshold within a five-minute window
+- Successful-login correlation within ten minutes after the threshold is reached
+- IPv4 and IPv6 validation
+- Timestamp parsing and timezone normalisation
+- Malformed authentication record reporting
+- Automated regression testing
+
+**Supporting implementation:**
+- `tools/ssh_brute_force_correlation_analyser.py`
+- `tests/test_ssh_brute_force_correlation_analyser.py`
+- `sample-data/sample_ssh_correlation.log`
+
+**Validation:** Seventeen automated tests.
