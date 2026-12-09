@@ -268,9 +268,9 @@ class CorrelationTests(unittest.TestCase):
 
         lines.append(
             make_line(
-                "2026-12-09T21:25:00+03:00",
+                "2026-12-09T21:20:49+03:00",
                 "Accepted password for admin from 203.0.113.25 "
-                "port 50006 ssh2",
+                "port 50008 ssh2",
             )
         )
 
@@ -279,6 +279,24 @@ class CorrelationTests(unittest.TestCase):
         self.assertEqual(
             results["findings"][0]["status"],
             "FAILURE THRESHOLD ONLY",
+        )
+
+    def test_success_exactly_at_correlation_window_boundary(self):
+        lines = self.make_failures()
+
+        lines.append(
+            make_line(
+                "2026-12-09T21:20:48+03:00",
+                "Accepted password for admin from 203.0.113.25 "
+                "port 50007 ssh2",
+            )
+        )
+
+        results = self.run_with_lines(lines)
+
+        self.assertEqual(
+            results["findings"][0]["status"],
+            "CORRELATED SUCCESS",
         )
 
     def test_malformed_records_are_counted(self):
