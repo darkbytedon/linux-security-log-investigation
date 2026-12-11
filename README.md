@@ -102,7 +102,58 @@ Areas examined:
 - `tools/ssh_post_authentication_analyser.py`
 - `tests/test_ssh_post_authentication_analyser.py`
 
-**Validation:** Sixteen automated tests passed. The complete project test suite passed all 23 tests.
+**Validation:** Sixteen dedicated automated tests passed. The complete project test suite passed all 61 tests.
+
+### 7. SSH Brute-Force and Successful-Login Correlation Analysis
+
+**Report:** [SSH Brute-Force and Successful-Login Correlation Analysis](reports/ssh-brute-force-and-successful-login-correlation.md)
+
+A Python-based security analysis tool that correlates repeated SSH authentication failures with subsequent successful authentication.
+
+Areas examined:
+- Failed SSH password authentication
+- Successful password and public-key authentication
+- Username and source IP correlation
+- Five-failure threshold within a five-minute window
+- Successful-login correlation within ten minutes after the threshold is reached
+- IPv4 and IPv6 validation
+- Timestamp parsing and timezone normalisation
+- Malformed authentication record reporting
+- Automated regression testing
+
+**Supporting implementation:**
+- `tools/ssh_brute_force_correlation_analyser.py`
+- `tests/test_ssh_brute_force_correlation_analyser.py`
+- `sample-data/sample_ssh_correlation.log`
+
+**Validation:** Seventeen dedicated automated tests passed.
+
+### 8. SSH Password-Spraying Detection and Investigation
+
+**Report:** [SSH Password-Spraying Detection and Investigation](reports/ssh-password-spraying-investigation.md)
+
+A Python-based security analysis tool that identifies SSH password-spraying patterns by analysing failed authentication attempts across multiple usernames from the same source IP.
+
+Areas examined:
+- Source IP-based authentication event grouping
+- Distinct username counting
+- Five-failure threshold within a rolling five-minute window
+- Suspicious and high-suspicion severity classification
+- Successful-login correlation within ten minutes after the threshold is reached
+- IPv4 and IPv6 validation
+- Timestamp parsing and UTC normalisation
+- Malformed authentication record reporting
+- Automated regression testing
+
+Supporting implementation:
+- `tools/ssh_password_spraying_analyser.py`
+- `tests/test_ssh_password_spraying_analyser.py`
+- `sample-data/sample_ssh_password_spraying.log`
+
+**Validation:** Twenty dedicated automated tests passed. The complete project test suite passed all 61 tests.
+
+**Limitation:** SSH authentication logs do not normally reveal the passwords submitted. The analyser identifies password-spraying-like patterns but cannot prove that the same password was used across accounts.
+
 
 ## Tools and Technologies
 
@@ -154,27 +205,3 @@ All security testing was conducted in an authorised local environment.
 **Cybersecurity Portfolio**
 
 GitHub: [@darkbytedon](https://github.com/darkbytedon)
-
-### 7. SSH Brute-Force and Successful-Login Correlation Analysis
-
-**Report:** [SSH Brute-Force and Successful-Login Correlation Analysis](reports/ssh-brute-force-and-successful-login-correlation.md)
-
-A Python-based security analysis tool that correlates repeated SSH authentication failures with subsequent successful authentication.
-
-Areas examined:
-- Failed SSH password authentication
-- Successful password and public-key authentication
-- Username and source IP correlation
-- Five-failure threshold within a five-minute window
-- Successful-login correlation within ten minutes after the threshold is reached
-- IPv4 and IPv6 validation
-- Timestamp parsing and timezone normalisation
-- Malformed authentication record reporting
-- Automated regression testing
-
-**Supporting implementation:**
-- `tools/ssh_brute_force_correlation_analyser.py`
-- `tests/test_ssh_brute_force_correlation_analyser.py`
-- `sample-data/sample_ssh_correlation.log`
-
-**Validation:** Seventeen automated tests.
