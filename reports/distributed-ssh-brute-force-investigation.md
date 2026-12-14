@@ -129,8 +129,7 @@ The analyser records invalid timestamps, invalid IP addresses and unparsed recor
 
 The implementation was validated using automated unit tests and controlled log-file scenarios.
 
-The dedicated test suite contains 12 tests covering:
-
+The dedicated test suite contains 17 automated tests covering:
 - Failed SSH authentication parsing.
 - Successful SSH authentication parsing.
 - Invalid IP address handling.
@@ -143,15 +142,19 @@ The dedicated test suite contains 12 tests covering:
 - Inclusion of the exact five-minute boundary.
 - Exclusion of successful events from the failure threshold.
 - Exclusion of events occurring after qualification.
+- Correlation of a successful login from a participating source IP.
+- Exclusion of successful logins from unrelated source IP addresses.
+- Inclusion of a successful login exactly ten minutes after qualification.
+- Exclusion of successful logins beyond the ten-minute boundary.
+- Exclusion of successful logins targeting a different username.
+
+These tests include integration scenarios that exercise successful-login correlation through the complete log-analysis function.
 
 Additional manual scenarios tested:
-
 - Five failures originating from only two source IP addresses.
 - Failed attempts distributed across different usernames.
-- A successful login from an unrelated source IP.
-- A successful login exactly ten minutes after qualification.
 
-The complete repository regression suite passed 73 tests, including the 12 tests introduced for this analyser.
+The complete repository regression suite passed 78 tests, including the 17 tests introduced for this analyser.
 
 ## 7. Investigation Recommendations
 
@@ -198,9 +201,18 @@ The tool provides a foundation for further development of Python-based security 
 
 **Sample dataset:** `sample-data/sample_ssh_correlation.log`
 
-**Execution:**
+
+
+**Execution using the included sample dataset:**
 
 ```bash
 python3 tools/ssh_ip_correlation_analyser.py
-
 ```
+
+**Execution using another SSH authentication log:**
+
+```bash
+python3 tools/ssh_ip_correlation_analyser.py /path/to/auth.log
+```
+
+Replace `/path/to/auth.log` with the actual path to the log file.

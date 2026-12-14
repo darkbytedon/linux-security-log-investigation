@@ -1,5 +1,7 @@
 
+import tempfile
 import unittest
+from pathlib import Path
 from datetime import datetime, timedelta, timezone
 
 from tools.ssh_ip_correlation_analyser import (
@@ -8,6 +10,7 @@ from tools.ssh_ip_correlation_analyser import (
     FAILURE_WINDOW,
     parse_event,
     find_ip_correlation_window,
+    analyse_log,
 )
 
 
@@ -180,6 +183,92 @@ class IPCorrelationWindowTests(unittest.TestCase):
         ]
 
         self.assertIsNone(find_ip_correlation_window(events))
+
+
+class SuccessfulLoginCorrelationTests(unittest.TestCase):
+
+    def analyse_events(self, events):
+        with tempfile.TemporaryDirectory() as directory:
+            log_path = Path(directory) / "auth.log"
+            log_path.write_text("\n".join(events) + "\n")
+            return analyse_log(log_path)
+
+    def qualifying_failures(self):
+        return [
+            "2026-12-14T10:00:00+00:00 host sshd[1]: Failed password for admin from 192.0.2.10 port 22 ssh2",
+            "2026-12-14T10:01:00+00:00 host sshd[2]: Failed password for admin from 192.0.2.10 port 22 ssh2",
+            "2026-12-14T10:02:00+00:00 host sshd[3]: Failed password for admin from 198.51.100.20 port 22 ssh2",
+            "2026-12-14T10:03:00+00:00 host sshd[4]: Failed password for admin from 198.51.100.20 port 22 ssh2",
+            "2026-12-14T10:04:00+00:00 host sshd[5]: Failed password for admin from 198.51.100.20 port 22 ssh2",
+            "2026-12-14T10:05:00+00:00 host sshd[6]: Failed password for admin from 203.0.113.30 port 22 ssh2",
+        ]
+
+    def success_event(self, timestamp, username="admin", source_ip="203.0.113.30"):
+        return (
+            f"{timestamp}+00:00 host sshd[99]: "
+            f"Accepted password for {username} from {source_ip} port 22 ssh2"
+        )
+
+    def test_success_from_participating_ip_is_correlated(self):
+        events = self.qualifying_failures()
+        events.append(self.success_event("2026-12-14T10:06:00"))
+
+        results = self.analyse_events(events)
+
+        self.assertEqual(len(results["findings"]), 1)
+        successes = results["findings"][0]["correlated_successes"]
+        self.assertEqual(len(successes), 1)
+        self.assertEqual(successes[0]["source_ip"], "203.0.113.30")
+
+    def test_success_from_unrelated_ip_is_not_correlated(self):
+        events = self.qualifying_failures()
+        events.append(self.success_event(
+            "2026-12-14T10:06:00",
+            source_ip="203.0.113.99",
+        ))
+
+        results = self.analyse_events(events)
+
+        self.assertEqual(len(results["findings"]), 1)
+        self.assertEqual(
+            results["findings"][0]["correlated_successes"],
+            [],
+        )
+
+    def test_success_at_exact_ten_minute_boundary_is_included(self):
+        events = self.qualifying_failures()
+        events.append(self.success_event("2026-12-14T10:15:00"))
+
+        results = self.analyse_events(events)
+
+        successes = results["findings"][0]["correlated_successes"]
+        self.assertEqual(len(successes), 1)
+
+    def test_success_beyond_ten_minute_boundary_is_excluded(self):
+        events = self.qualifying_failures()
+        events.append(self.success_event("2026-12-14T10:15:01"))
+
+        results = self.analyse_events(events)
+
+        self.assertEqual(
+            results["findings"][0]["correlated_successes"],
+            [],
+        )
+
+    def test_success_for_different_username_is_not_correlated(self):
+        events = self.qualifying_failures()
+        events.append(self.success_event(
+            "2026-12-14T10:06:00",
+            username="root",
+        ))
+
+        results = self.analyse_events(events)
+
+        self.assertEqual(len(results["findings"]), 1)
+        self.assertEqual(
+            results["findings"][0]["correlated_successes"],
+            [],
+        )
 
 
 if __name__ == "__main__":

@@ -102,7 +102,7 @@ Areas examined:
 - `tools/ssh_post_authentication_analyser.py`
 - `tests/test_ssh_post_authentication_analyser.py`
 
-**Validation:** Sixteen dedicated automated tests passed. The complete project test suite passed all 73 tests.
+**Validation:** Sixteen dedicated automated tests passed. The complete project test suite passed all 78 tests.
 
 ### 7. SSH Brute-Force and Successful-Login Correlation Analysis
 
@@ -150,7 +150,7 @@ Supporting implementation:
 - `tests/test_ssh_password_spraying_analyser.py`
 - `sample-data/sample_ssh_password_spraying.log`
 
-**Validation:** Twenty dedicated automated tests passed. The complete project test suite passed all 73 tests.
+**Validation:** Twenty dedicated automated tests passed. The complete project test suite passed all 78 tests.
 
 **Limitation:** SSH authentication logs do not normally reveal the passwords submitted. The analyser identifies password-spraying-like patterns but cannot prove that the same password was used across accounts.
 
@@ -178,7 +178,7 @@ Areas examined:
 - `tests/test_ssh_ip_correlation_analyser.py`
 - `sample-data/sample_ssh_correlation.log`
 
-**Validation:** Twelve dedicated automated tests passed. The complete project test suite passed all 73 tests.
+**Validation:** Seventeen dedicated automated tests passed. The complete project test suite passed all 78 tests.
 
 **Limitation:** Correlated successful authentication is an investigation lead, not proof of account compromise. The analyser currently reports only the first qualifying detection window per username.
 
