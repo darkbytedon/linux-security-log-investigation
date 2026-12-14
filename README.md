@@ -155,6 +155,33 @@ Supporting implementation:
 **Limitation:** SSH authentication logs do not normally reveal the passwords submitted. The analyser identifies password-spraying-like patterns but cannot prove that the same password was used across accounts.
 
 
+### 9. Distributed SSH Brute-Force Investigation
+
+**Report:** [Distributed SSH Brute-Force Investigation](reports/distributed-ssh-brute-force-investigation.md)
+
+A Python-based security analysis tool that identifies distributed SSH brute-force activity by correlating failed authentication attempts against the same username across multiple source IP addresses.
+
+Areas examined:
+- Failed SSH authentication across multiple source IP addresses
+- Username-based event correlation
+- Minimum of five failures from at least three distinct source IPs
+- Rolling five-minute detection window
+- Successful-login correlation after detection qualification
+- Ten-minute successful-login correlation window
+- IPv4 and IPv6 address validation
+- Timestamp parsing and UTC normalisation
+- Malformed authentication record reporting
+- Automated regression testing
+
+**Supporting implementation:**
+- `tools/ssh_ip_correlation_analyser.py`
+- `tests/test_ssh_ip_correlation_analyser.py`
+- `sample-data/sample_ssh_correlation.log`
+
+**Validation:** Twelve dedicated automated tests passed. The complete project test suite passed all 73 tests.
+
+**Limitation:** Correlated successful authentication is an investigation lead, not proof of account compromise. The analyser currently reports only the first qualifying detection window per username.
+
 ## Tools and Technologies
 
 - Python 3
