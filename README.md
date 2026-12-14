@@ -102,7 +102,7 @@ Areas examined:
 - `tools/ssh_post_authentication_analyser.py`
 - `tests/test_ssh_post_authentication_analyser.py`
 
-**Validation:** Sixteen dedicated automated tests passed. The complete project test suite passed all 61 tests.
+**Validation:** Sixteen dedicated automated tests passed. The complete project test suite passed all 73 tests.
 
 ### 7. SSH Brute-Force and Successful-Login Correlation Analysis
 
@@ -126,7 +126,7 @@ Areas examined:
 - `tests/test_ssh_brute_force_correlation_analyser.py`
 - `sample-data/sample_ssh_correlation.log`
 
-**Validation:** Seventeen dedicated automated tests passed.
+**Validation:** Eighteen dedicated automated tests passed.
 
 ### 8. SSH Password-Spraying Detection and Investigation
 
@@ -150,7 +150,7 @@ Supporting implementation:
 - `tests/test_ssh_password_spraying_analyser.py`
 - `sample-data/sample_ssh_password_spraying.log`
 
-**Validation:** Twenty dedicated automated tests passed. The complete project test suite passed all 61 tests.
+**Validation:** Twenty dedicated automated tests passed. The complete project test suite passed all 73 tests.
 
 **Limitation:** SSH authentication logs do not normally reveal the passwords submitted. The analyser identifies password-spraying-like patterns but cannot prove that the same password was used across accounts.
 
